@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Documentation - Spotify Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="documentation">
+    
+        <a href="index.html" class="doc-link">← Back to Visualization</a>
+        
+        <div class="section">
+            <h2>1. Design Process</h2>
+            <p><strong>Initial Question:</strong> How do music trends change over time, and what factors contribute to a track's popularity?</p>
+            
+            <p><strong>Design Iterations:</strong></p>
+            <ol>
+                <li>Started with simple line chart to show popularity trends over time</li>
+                <li>Added scatter plot to explore artist-level relationships</li>
+                <li>Included genre analysis to understand musical diversity</li>
+                <li>Added duration histogram to see distribution of track lengths</li>
+                <li>Implemented search feature for focused analysis</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>2. Design Rationale</h2>
+            
+            <h3>Visual Encoding Choices</h3>
+            <ul>
+                <li><strong>Color Scheme:</strong> Used Spotify's brand colors (#1DB954 for primary, #191414 for secondary) for consistency and recognition</li>
+                <li><strong>Line Chart:</strong> Chose for showing temporal trends with smooth interpolation</li>
+                <li><strong>Scatter Plot:</strong> Used log scale for followers to handle large ranges, bubble size encodes track count</li>
+                <li><strong>Bar Chart (Genres):</strong> Horizontal bars for better text readability with long genre names</li>
+                <li><strong>Histogram:</strong> Shows distribution of track durations, reveals common track lengths</li>
+            </ul>
+            
+            <h3>Interaction Design</h3>
+            <ul>
+                <li><strong>Hover Tooltips:</strong> Provide detailed information without cluttering the visual</li>
+                <li><strong>Artist Filter:</strong> Allows focused analysis on specific artists</li>
+                <li><strong>Point Highlighting:</strong> Visual feedback on hover improves usability</li>
+            </ul>
+            
+            <h3>Dashboard Layout</h3>
+            <p>The dashboard follows a logical flow: temporal trends first, then artist-level analysis, followed by categorical (genre) and distributional (duration) views.</p>
+        </div>
+        
+        <div class="section">
+            <h2>3. Discoveries & Insights</h2>
+            
+            <div class="insight">
+                <h4>Discovery 1: Popularity Trends Show Cyclical Patterns</h4>
+                <p>Using the line chart, I discovered that average track popularity follows cyclical patterns, with peaks every 3-4 years. This suggests potential album release cycles or changing musical trends.</p>
+                <p><strong>Evidence:</strong> The line chart clearly shows peaks in 2003, 2005, and 2009, with dips in between.</p>
+            </div>
+            
+            <div class="insight">
+                <h4>Discovery 2: Followers ≠ Popularity</h4>
+                <p>The scatter plot revealed that artist followers almost always correlate with popularity scores. There are however exception with artists with low following that have had a one hit wonder.</p>
+                <p><strong>Evidence:</strong> points in the scatter plot show high popularity for artist with ~>1M followers.</p>
+            </div>
+            
+            <div class="insight">
+                <h4>Discovery 3: Genre Concentration</h4>
+                <p>During exploration, I discovered that 40%+ of tracks lack genre metadata or are labled "soundtrack", which is common in large Spotify datasets.
+                    Following that however the chart shows that pop, soft-pop, and rap dominate the dataset</p>
+                <p><strong>Evidence:</strong> Top three genres have significantly taller bars than the rest in the horizontal bar chart.</p>
+            </div>
+            
+            <div class="insight">
+                <h4>Discovery 4: Optimal Track Length</h4>
+                <p>The duration histogram reveals that most tracks are clustered between 3-4 minutes, with very few tracks exceeding 6 minutes.</p>
+                <p><strong>Evidence:</strong> The histogram shows a normal distribution centered around 3.5 minutes.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>4. Video Demonstration</h2>
+            <div class="video-container">
+                <iframe width="800" height="450" src="https://youtu.be/Ay_MO_7bX6A" 
+                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+                <p><em>Video showing interactive features and insights discovery process</em></p>
+            </div>
+            
+        </div>
+        
+        <div class="section">
+            <h2>5. Technical Implementation</h2>
+            <p><strong>Technologies Used:</strong></p>
+            <ul>
+                <li>D3.js v7 for data visualization</li>
+                <li>HTML5/CSS3 for layout and styling</li>
+                <li>JavaScript ES6+ for interactivity</li>
+                <li>Spotify Web API (for data collection)</li>
+            </ul>
+            
+            <p><strong>Key Functions:</strong></p>
+            <ul>
+                <li>Data loading and cleaning with D3.csv()</li>
+                <li>Interactive filtering with dropdowns</li>
+                <li>Responsive chart updates on filter changes</li>
+                <li>Tooltip system for detailed information</li>
+                <li>Multiple coordinated views</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

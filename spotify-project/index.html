@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spotify Data Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>🎵 Spotify Music Trends Explorer</h1>
+        <div class="controls">
+            <a href="documentation.html" class="doc-link">📖 Documentation & Video</a>
+            
+            <div class="search-container">
+                <input type="text" id="artist-search" placeholder="Search for an artist..." autocomplete="off">
+                <button id="clear-search">X</button>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard">
+        <div class="chart-container">
+            <h2>Average Track Popularity by Release Year</h2>
+            <div id="line-chart"></div>
+        </div>
+        
+        <div class="chart-row">
+            <div class="chart-container half">
+                <h2>Artist Popularity vs Followers</h2>
+                <div id="scatter-plot"></div>
+            </div>
+            
+            <div class="chart-container half">
+                <h2>Top Genres</h2>
+                <div id="genre-chart"></div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h2>Track Duration Distribution</h2>
+            <div id="histogram"></div>
+        </div>
+    </div>
+    
+    <div class="data-info">
+        <p>Dataset: Spotify Track Data | Total Tracks: <span id="total-tracks">0</span></p>
+        <p id="current-filter">Showing: All artists</p>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
